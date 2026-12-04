@@ -21,6 +21,7 @@
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/rognsund.css">
+<script src="/assets/js/lysaret.js" defer></script>
 <script src="/assets/js/nettsted.js" defer></script>
 <script src="/assets/js/sanntid.js" defer></script>
 </head>
@@ -48,7 +49,6 @@
       <a href="/natur" aria-current="page">Natur</a>
       <a href="/praktisk">Praktisk</a>
       <a href="/kart">Kart</a>
-      <a href="/aktuelt">Aktuelt</a>
       <a href="/det-som-skjer">Det som skjer</a>
       <a href="/kontakt">Kontakt</a>
     </nav>
@@ -139,7 +139,37 @@
         </p>
         <p>
           Nordlyssesongen strekker seg fra høst til vår. Da er mørket i seg selv
-          en severdighet. <a href="/">Se lysåret dag for dag på forsiden</a>.
+en severdighet.
+        <h3>Lysåret dag for dag</h3>
+        <p>
+          Diagrammet regnes ut i nettleseren for 70,39 °N 23,07 °Ø. Den loddrette
+          streken viser dagen i dag.
+        </p>
+        <div class="lysaret-ramme">
+        <figure class="lysaret">
+        <div class="lysaret-topp">
+          <h2>Lysåret ved Rognsundet</h2>
+          <span class="lysaret-kilde">Beregnet for 70,39 °N 23,07 °Ø · norsk tid</span>
+        </div>
+        <div id="lysaret-diagram">
+          <noscript>
+            <p class="lysaret-noscript">
+              Ved 70 grader nord er sola under horisonten fra slutten av november
+              til midten av januar, og over horisonten hele døgnet fra midten av
+              mai til slutten av juli. Diagrammet her regnes ut i nettleseren og
+              krever JavaScript.
+            </p>
+          </noscript>
+        </div>
+        <div class="tegnforklaring" aria-hidden="true">
+          <span><i class="tf tf--sol"></i> Sol over horisonten</span>
+          <span><i class="tf tf--skumring"></i> Skumring</span>
+          <span><i class="tf tf--morke"></i> Mørke</span>
+          <span><i class="tf tf--idag"></i> I dag</span>
+        </div>
+        <dl class="lysaret-status" id="lysaret-tall"></dl>
+      </figure>
+        </div>
         </p>
 
         <h3>Nordlys i natt?</h3>
@@ -188,7 +218,6 @@
           <li><a href="/natur">Natur og friluftsliv</a></li>
           <li><a href="/praktisk">Praktisk info</a></li>
           <li><a href="/kart">Kart</a></li>
-          <li><a href="/aktuelt">Aktuelt</a></li>
           <li><a href="/det-som-skjer">Det som skjer</a></li>
           <li><a href="/kontakt">Kontakt</a></li>
         </ul>

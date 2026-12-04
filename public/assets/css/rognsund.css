@@ -930,3 +930,27 @@ textarea { min-height: 9rem; resize: vertical; }
 
 /* Norske anførselstegn på sitater i løpende tekst */
 :lang(nb) q { quotes: "\00ab" "\00bb" "\2018" "\2019"; }
+
+/* Lysåret når det står i en lesespalte — bryt ut av tekstbredden */
+.lysaret-ramme {
+  width: min(62rem, calc(100vw - 2.5rem));
+  margin: var(--rom-5) 0 var(--rom-6);
+}
+.lysaret-ramme .lysaret { margin: 0; }
+
+/* Tilbakelenke nederst i en sak */
+.tilbake {
+  margin-top: var(--rom-6);
+  padding-top: var(--rom-4);
+  border-top: 1px solid var(--kant);
+  font-family: var(--skrift-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Tegnforklaring i lysåret — egne klasser, ikke inline (CSP tillater ikke inline) */
+.tegnforklaring .tf--sol { background: #f7e6bd; }
+.tegnforklaring .tf--skumring { background: #2f5f7d; }
+.tegnforklaring .tf--morke { background: #0a1a26; border: 1px solid #1c3a4e; }
+.tegnforklaring .tf--idag { background: #d6006e; }
+.lysaret-noscript { color: #9db8c7; }
