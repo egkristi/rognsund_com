@@ -39,7 +39,7 @@ Det du ser der, er det som blir publisert.
 
 Sjekk at disse virker før du går videre:
 
-- Forsiden viser lysdiagrammet, ikke en tom boks
+- Forsiden viser sakslista, og `/natur` viser lysdiagrammet — ikke en tom boks
 - `/om-bygda`, `/natur`, `/praktisk` osv. laster uten `.html` i adressen
 - `/finnes-ikke` gir 404-sida
 - `http://localhost:8787/api/helse` svarer `{"status":"ok", …}`
@@ -222,17 +222,19 @@ er hentet én gang og selvhostet (ingen kartfliser, ingen tredjepart):
 
 ```
 public/                  alt som serveres som det er
-  index.html             forsiden, med lysdiagrammet
-  om-bygda.html          bygdene, skole, kirke, næring
+  index.html             forsiden — sakslista, arrangementer, bidra
+  aktuelt/<slug>.html    én fil per aktueltsak
+  om-bygda.html          grendene, skole, kirke, næring
   historie.html          tidslinje og kilder
-  natur.html             nasjonalpark, turer, fiske, lys
-  praktisk.html          reise hit, overnatting, beredskap
+  natur.html             nasjonalpark, turer, fiske — og lysdiagrammet
+  praktisk.html          reise hit, levende data, beredskap
+  kart.html              kartet
   det-som-skjer.html     kalender
   kontakt.html           skjema og personvern
   404.html
   data/arrangementer.json    ← kalenderen redigeres her
   assets/css/rognsund.css    ett stilark, alle farger som variabler øverst
-  assets/js/lysaret.js       regner ut og tegner lysåret
+  assets/js/lysaret.js       regner ut og tegner lysåret (natur.html)
   assets/js/nettsted.js      meny, kalender, skjema
   assets/js/sanntid.js       avganger, vær, tidevann, nordlys, måne, nytt, båter
   assets/fonts/              selvhostet, med lisenser
@@ -243,13 +245,13 @@ wrangler.jsonc           Cloudflare-oppsett
 ```
 
 Sidene er vanlig HTML uten byggesteg. Topp- og bunnteksten er lik i alle filene
-— endrer du menyen, må den endres i alle sju. Det er en bevisst avveining:
+— endrer du menyen, må den endres i alle sammen, sakene under `aktuelt/` medregnet. Det er en bevisst avveining:
 enklere for folk uten utviklerbakgrunn å redigere, på bekostning av litt
 duplisering. Vokser nettstedet, er Eleventy eller Astro naturlige neste steg.
 
 ### Lysdiagrammet
 
-Signaturelementet på forsiden regner ut soloppgang, solnedgang og borgerlig
+Signaturelementet, på `/natur` under «Lyset», regner ut soloppgang, solnedgang og borgerlig
 tussmørke for hver dag i året med NOAAs solalgoritme, direkte i nettleseren.
 Ingen data hentes utenfra. Posisjonen står øverst i `assets/js/lysaret.js`:
 
@@ -327,11 +329,13 @@ Sidene ligger som `.html`-filer i mappa `public/`:
 
 | Fil | Side |
 | --- | --- |
-| `index.html` | Forsiden |
+| `index.html` | Forsiden — her ligger også lista over aktueltsaker |
+| `aktuelt/<slug>.html` | Én aktueltsak |
 | `om-bygda.html` | Om bygda |
 | `historie.html` | Historie |
 | `natur.html` | Natur og friluftsliv |
 | `praktisk.html` | Praktisk info |
+| `kart.html` | Kart |
 | `det-som-skjer.html` | Det som skjer |
 | `kontakt.html` | Kontakt |
 
@@ -383,7 +387,8 @@ avgang, er det Snelandia som eier ruta; gi beskjed til dem.
 
 ### Endre menyen
 
-Menyen står i alle sju HTML-filene, likt hver gang. Endrer du den ett sted, må
+Menyen står i hver eneste HTML-fil, likt hver gang — også i sakene under
+`aktuelt/`. Endrer du den ett sted, må
 du endre den samme snutten i de andre også. Se etter `<nav class="meny"`.
 
 ### Slik ser du at det ble riktig

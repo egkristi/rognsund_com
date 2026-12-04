@@ -81,7 +81,34 @@ gjør det.
 - [ ] Test at hver `hent*`-funksjon parser eksempelsvaret korrekt
 - [ ] Test at `/api/kontakt` validerer påkrevde felt
 
-## 5. Småting
+## 5. Aktueltseksjonen
+
+### 🟡 Arkiv når sakslista vokser
+Forsida lister alle saker. Det er riktig nå, men over åtte–ti saker blir
+sida for lang til at folk finner fram. **Terskel: ti saker.** Da vises de
+åtte nyeste på forsida, og resten flyttes til `public/aktuelt/arkiv.html`
+med en «Eldre saker»-lenke nederst i lista.
+
+Sorteringa er i dag manuell — nye saker legges øverst i `<ul class="saksliste">`
+i `index.html` for hånd. Med arkiv bør det vurderes om sakene heller skal
+ligge i en `saker.json` som bygges til liste i nettleseren, slik
+arrangementene gjør. Det koster at sakene da ikke finnes uten JavaScript,
+så alternativt beholdes HTML-lista og arkivet klippes manuelt.
+
+### 🟢 RSS-strøm for aktueltsakene
+En nyhetsseksjon uten strøm er vanskelig å følge. Legg
+`public/aktuelt/rss.xml` med de nyeste sakene, og lenk til den fra
+bunnteksten. Må oppdateres samtidig med sakslista.
+
+### 🟢 Fast praksis for å oppdatere publiserte saker
+Flere av sakene er ferskvare — hvalsaken blir utdatert i det
+hastetiltakene fra departementet kommer. Trengs en enkel konvensjon:
+ved vesentlige endringer legges en linje øverst i saken,
+`<p class="oppdatert">Oppdatert 12. januar 2027: …</p>`, framfor å
+skrive om teksten stilltiende. Rettelser av faktafeil skal alltid
+merkes.
+
+## 6. Småting
 
 ### 🟢 `robots.txt`: `Disallow: /api/`
 API-endepunktene skal ikke indekseres. Legg til `Disallow: /api/`.
@@ -118,3 +145,5 @@ tekstside.
 8. 🟡 CI-validering — fanger feil før de når produksjon
 9. 🟡 JSON-LD — synlighet i søkemotorer
 10. 🔴 Tester for datakildene — langsiktig trygghet
+11. 🟢 Praksis for oppdatering av saker — før det blir mange av dem
+12. 🟡 Arkiv for aktueltsakene — når lista passerer ti saker

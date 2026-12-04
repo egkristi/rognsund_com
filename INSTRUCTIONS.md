@@ -38,7 +38,9 @@ Det du ser der, er det som blir publisert.
 
 Sjekk at disse virker før du går videre:
 
-- Forsiden viser lysdiagrammet, ikke en tom boks
+- Forsiden viser sakslista med nyeste sak øverst
+- `/natur` tegner lysdiagrammet, ikke en tom boks
+- `/aktuelt` omdirigerer til `/`
 - `/om-bygda`, `/natur`, `/praktisk` osv. laster uten `.html` i adressen
 - `/finnes-ikke` gir 404-sida
 - `http://localhost:8787/api/helse` svarer `{"status":"ok", …}`
@@ -229,13 +231,14 @@ kodekunnskap nødvendig, se [INNHOLD.md](INNHOLD.md). Kalenderen sorterer selv
 og flytter det som har vært, nederst.
 
 **Rette en tekst** — filene ligger i `public/`, én per side. Husk at topp- og
-bunnteksten er lik i alle sju: endrer du menyen, må den endres i alle.
+bunnteksten er lik i alle sammen, sakene under `aktuelt/` medregnet: endrer du
+menyen, må den endres i alle.
 
 **Legge inn et bilde** — legg fila i `public/assets/img/`, helst under 300 kB og
 maks rundt 1600 piksler bred. Alltid med `alt`-tekst og fotograf i
 `<figcaption>`.
 
-**Flytte lysdiagrammet til et annet punkt i bygda** — øverst i
+**Flytte lysdiagrammet til et annet punkt i bygda** (det står på `/natur`) — øverst i
 `public/assets/js/lysaret.js`:
 
 ```js
@@ -261,7 +264,8 @@ npm run dev
 
 Og i nettleseren:
 
-- [ ] Forsiden: lysdiagrammet tegnes, og tallene under stemmer med årstida
+- [ ] Forsiden: sakslista vises, nyeste sak øverst
+- [ ] `/natur`: lysdiagrammet tegnes, og tallene stemmer med årstida
 - [ ] Menyen virker på smal skjerm (under 860 piksler)
 - [ ] Sida du endret, ser riktig ut både i lys og mørk modus
 - [ ] Ingen feil i konsollen — særlig ikke CSP-advarsler

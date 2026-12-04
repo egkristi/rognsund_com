@@ -34,7 +34,8 @@ Sidene ligger som `.html`-filer i mappa `public/`:
 
 | Fil | Side |
 | --- | --- |
-| `index.html` | Forsiden |
+| `index.html` | Forsiden — her står også lista over aktueltsaker |
+| `aktuelt/` | Mappa med aktueltsakene, én fil per sak |
 | `om-bygda.html` | Om bygda |
 | `historie.html` | Historie |
 | `natur.html` | Natur og friluftsliv |
@@ -90,7 +91,8 @@ avgang, er det Snelandia som eier ruta; gi beskjed til dem.
 
 ## Endre menyen
 
-Menyen står i alle sju HTML-filene, likt hver gang. Endrer du den ett sted, må
+Menyen står i hver eneste HTML-fil, likt hver gang — også i sakene i mappa
+`aktuelt/`. Endrer du den ett sted, må
 du endre den samme snutten i de andre også. Se etter `<nav class="meny"`.
 
 ## Slik ser du at det ble riktig

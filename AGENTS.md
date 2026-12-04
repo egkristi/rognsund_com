@@ -36,12 +36,23 @@ er bedt om.
 
 ```
 public/                  serveres som det er
-  *.html                 sju sider + 404. Vanlig HTML, ingen mal-motor
+  index.html             forsida — hero + sakslista + arrangementer + bidra
+  om-bygda.html          grendene, skole, kirke, næring
+  historie.html          tidslinje
+  natur.html             nasjonalpark, turer, fiske, lys — lysåret står her
+  praktisk.html          reise hit, levende data, beredskap
+  kart.html              OpenLayers-kartet
+  det-som-skjer.html     kalenderen
+  kontakt.html           skjema og personvern
+  404.html
+  aktuelt/<slug>.html    én fil per sak. Ingen aktuelt.html — se nedenfor
   data/arrangementer.json    kalenderen
+  data/stedsnavn.json        stedsnavn til kartet (Kartverket SSR, NLOD)
   assets/css/rognsund.css    ett stilark for hele nettstedet
-  assets/js/lysaret.js       regner ut og tegner lysåret på forsiden
+  assets/js/lysaret.js       regner ut og tegner lysåret (lastes av natur.html)
   assets/js/nettsted.js      meny, kalender, kontaktskjema
   assets/js/sanntid.js       viser levende data fra /api/* + månefase (lokalt)
+  assets/js/kart.js, ol.js   kartet
   assets/fonts/              selvhostet, med OFL-lisensene
   _headers, _redirects       sikkerhetshoder, bufring, gamle adresser
 src/index.js             worker: /api/kontakt, /api/helse, levende data, www→apex
@@ -62,7 +73,7 @@ er bevisste: SVG-en som tegnes i `lysaret.js`, og de innlagte kartene i
 `om-bygda.html` og `praktisk.html` (pluss båtprikkene `sanntid.js` tegner
 på det siste) — SVG-attributter kan ikke arve `var()` på samme måte.
 
-**Topp og bunn er duplisert i alle åtte HTML-filene.** Det er en villet
+**Topp og bunn er duplisert i alle HTML-filene** (ni sider pluss sakene under `aktuelt/`). Det er en villet
 avveining for at folk uten utviklerbakgrunn skal kunne redigere. Endrer du
 menyen, bunnteksten eller `<head>`, må endringen gjøres i **alle** filene, og
 `aria-current="page"` skal stå på lenken til sida du er på.
@@ -136,7 +147,8 @@ Alt du legger til, skal oppfylle det som allerede gjelder:
 
 ## Lysdiagrammet
 
-Signaturelementet på forsiden. `lysaret.js` regner ut soloppgang, solnedgang og
+Nettstedets signaturelement, på `natur.html` under «Lyset». `lysaret.js` regner
+ut soloppgang, solnedgang og
 borgerlig tussmørke for hver dag i året med NOAAs solalgoritme, lokalt i
 nettleseren. Det finnes ingen datakilde og ingen API-nøkkel — ikke innfør en.
 
@@ -162,6 +174,61 @@ const d=globalThis.__t.dagslys(new Date(2026,5,21));
 console.log(d.hele ? "midnattssol" : globalThis.__t.klokke(d.fra));
 '
 ```
+
+## Aktueltseksjonen
+
+**Forsida er sakslista.** `public/index.html` inneholder `<ul class="saksliste">`
+med alle sakene, nyeste øverst. Det finnes ingen `aktuelt.html` lenger —
+`/aktuelt` omdirigeres til `/` med 301 i `_redirects`. Selve sakene ligger som
+`public/aktuelt/<slug>.html` og nås på `/aktuelt/<slug>`.
+
+### Legge til en sak
+
+1. Kopiér `<head>`, `<header class="topp">` og `<footer class="bunn">` fra en
+   eksisterende sak under `aktuelt/`, og bytt tittel, beskrivelse, canonical og
+   `og:`-feltene.
+2. Skriv innholdet som `<article class="bolk bolk--tett">` med
+   `<div class="omslag sak">`. Klassene som finnes: `.sak-topp`, `.sak-ingress`,
+   `.sak-signatur`, `.faktaboks`, `.kilder`, `.melding`, `.tilbake`.
+3. Avslutt med `<p class="tilbake"><a href="/">← Flere saker fra Rognsund</a></p>`.
+4. Legg saken **øverst** i `<ul class="saksliste">` i `index.html`.
+5. Legg URL-en i `public/sitemap.xml` med `<lastmod>`.
+
+Rekkefølgen er manuell. Når lista passerer ti saker, skal arkivet i
+[ROADMAP.md](ROADMAP.md) settes opp — ikke la forsida vokse forbi det.
+
+### Redaksjonelle krav til saker
+
+Dette er et bygdenettsted, ikke en blogg. Sakene handler om virkelige
+mennesker, bedrifter og myndigheter i et lite lokalsamfunn der folk kjenner
+hverandre. Da gjelder:
+
+- **Bruk primærdokumentene der de finnes.** Planprogram, forskrifter,
+  møtereferat og pressemeldinger slår andrehånds omtale. Kontrollér påstander
+  som bærer saken mot originalen, ikke mot en gjengivelse av den.
+- **Attribuér alt som er omstridt.** «X skriver at …», «etter Y sitt syn …».
+  Faktiske forhold kan stå i konstaterende form; vurderinger kan ikke.
+- **Gi alle parter plass**, og hold lengden noenlunde i balanse. Gjengi
+  næringsaktørens begrunnelse fra deres egne dokumenter, ikke fra kritikernes
+  referat av den.
+- **Nøytrale overskrifter og mellomtitler.** Ingen verdiladde ord, ingen
+  retoriske spørsmål som konkluderer.
+- **Nummerert kildeliste nederst**, med lenke til hver kilde.
+- **Si fra når noe ikke er bekreftet.** «Vi har per <dato> ikke funnet …» er en
+  bedre setning enn en antakelse.
+- **Ingen oppdiktede detaljer.** Dette gjelder særlig navn, tall, datoer og
+  sitater. Mangler du noe, skriv at det mangler.
+- **Datér saken** i `<time datetime="…">` både i `.sak-signatur` og i
+  sakslista på forsida.
+
+Sitatregelen: høyst ett kort sitat per kilde, og parafrasér resten. Lange
+sitater fra aviser bak betalingsmur skal ikke gjengis.
+
+### Når en sak blir utdatert
+
+Flere av sakene er ferskvare. Ved vesentlige endringer legges en
+oppdateringslinje øverst i saken framfor stilltiende omskriving, og
+faktafeil skal alltid merkes som rettet. Se ROADMAP.
 
 ## Slik verifiserer du før du er ferdig
 
@@ -203,6 +270,8 @@ riktig oppførsel, ikke en feil.
 
 ## Ikke gjør dette
 
+- Ikke gjenopprett `aktuelt.html` — forsida er sakslista, og `/aktuelt` omdirigerer dit
+- Ikke publisér en sak uten kildeliste
 - Ikke innfør byggesteg, rammeverk eller CSS-preprosessor
 - Ikke bytt ut de selvhostede skriftene med Google Fonts
 - Ikke legg til analyse eller informasjonskapsler
