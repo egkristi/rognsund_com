@@ -807,3 +807,126 @@ textarea { min-height: 9rem; resize: vertical; }
   white-space: nowrap;
   border: 0;
 }
+
+/* --- Aktuelt: saker og artikler ----------------------------------------- */
+.sak { max-width: 38rem; }
+.sak-topp { margin-bottom: var(--rom-6); }
+.sak h1 { margin-bottom: var(--rom-4); }
+
+.sak-ingress {
+  font-size: 1.22rem;
+  line-height: 1.6;
+  color: var(--tekst);
+}
+
+.sak-signatur {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rom-2) var(--rom-4);
+  align-items: baseline;
+  font-family: var(--skrift-data);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tekst-dempet);
+  padding-top: var(--rom-4);
+  border-top: 1px solid var(--kant);
+}
+
+.sak h2 {
+  font-size: 1.45rem;
+  margin-top: var(--rom-7);
+}
+.sak h3 {
+  font-size: 1.12rem;
+  margin-top: var(--rom-5);
+}
+.sak blockquote {
+  margin: var(--rom-5) 0;
+  padding-left: var(--rom-4);
+  border-left: 3px solid var(--magenta);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--tekst);
+}
+.sak blockquote p:last-child { margin-bottom: 0; }
+.sak blockquote cite {
+  display: block;
+  margin-top: var(--rom-2);
+  font-family: var(--skrift-data);
+  font-size: 0.72rem;
+  font-style: normal;
+  letter-spacing: 0.05em;
+  color: var(--tekst-dempet);
+}
+
+/* Faktaboks i en sak */
+.faktaboks {
+  background: var(--flate-hev);
+  border: 1px solid var(--kant);
+  border-left: 3px solid var(--hav);
+  border-radius: var(--radius-liten);
+  padding: var(--rom-5);
+  margin: var(--rom-6) 0;
+}
+.faktaboks h3 {
+  margin-top: 0;
+  margin-bottom: var(--rom-3);
+  font-size: 0.72rem;
+  font-family: var(--skrift-data);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tekst-dempet);
+}
+.faktaboks p:last-child, .faktaboks ul:last-child { margin-bottom: 0; }
+.faktaboks ul { margin: 0 0 var(--rom-4); padding-left: 1.1rem; }
+.faktaboks li { margin-bottom: var(--rom-2); }
+.faktaboks li:last-child { margin-bottom: 0; }
+
+/* Kildeliste nederst i en sak */
+.kilder { margin-top: var(--rom-7); }
+.kilder h2 {
+  font-size: 0.72rem;
+  font-family: var(--skrift-data);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tekst-dempet);
+  margin-bottom: var(--rom-4);
+}
+.kilder ol { margin: 0; padding-left: 1.3rem; font-size: 0.95rem; }
+.kilder li { margin-bottom: var(--rom-3); }
+.kilder .utgiver {
+  font-family: var(--skrift-data);
+  font-size: 0.8rem;
+  color: var(--tekst-dempet);
+}
+
+/* Liste over saker på /aktuelt */
+.saksliste { list-style: none; margin: 0; padding: 0; }
+.saksliste li { border-top: 1px solid var(--kant); }
+.saksliste li:last-child { border-bottom: 1px solid var(--kant); }
+.saksliste a {
+  display: block;
+  padding: var(--rom-5) 0;
+  text-decoration: none;
+  color: inherit;
+}
+.saksliste a:hover { color: inherit; }
+.saksliste a:hover h2 { color: var(--magenta); }
+.saksliste h2 {
+  font-size: 1.3rem;
+  margin: var(--rom-2) 0 var(--rom-3);
+}
+.saksliste p { margin-bottom: 0; color: var(--tekst-dempet); }
+.saksliste .nar {
+  font-family: var(--skrift-data);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--magenta);
+}
+
+/* Norske anførselstegn på sitater i løpende tekst */
+:lang(nb) q { quotes: "\00ab" "\00bb" "\2018" "\2019"; }
