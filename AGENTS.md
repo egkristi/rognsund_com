@@ -230,6 +230,19 @@ Flere av sakene er ferskvare. Ved vesentlige endringer legges en
 oppdateringslinje øverst i saken framfor stilltiende omskriving, og
 faktafeil skal alltid merkes som rettet. Se ROADMAP.
 
+Rettelser skrives som en `<div class="melding">` rett etter
+`.sak-topp`, med `<strong>Rettet &lt;dato&gt;:</strong>` først. Den skal si
+hva som sto feil, hva som er riktig, og hva som er endret i saken — ikke bare
+at noe er rettet. Fjern aldri en rettelsesmerknad når den først står der.
+
+**Vedtak og forskrifter kan være endret etter at saken ble skrevet.** Når en
+sak hviler på en forskrift, kontrollér konsolidert versjon på Lovdata — se
+feltene «Sist endret» og «Ikrafttredelse» — før du gjengir innholdet. Gjengi
+koordinater, frister og avgrensninger fra den gjeldende teksten, og oppgi
+både grunnforskriften og endringsforskriften i kildelista. Regn aldri videre
+på egne avstands- eller arealslutninger fra en avgrensning du ikke har
+kontrollert på nytt; henvis til etatens eget kart i stedet.
+
 ## Slik verifiserer du før du er ferdig
 
 ```bash
