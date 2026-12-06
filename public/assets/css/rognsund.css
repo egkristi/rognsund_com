@@ -954,3 +954,27 @@ textarea { min-height: 9rem; resize: vertical; }
 .tegnforklaring .tf--morke { background: #0a1a26; border: 1px solid #1c3a4e; }
 .tegnforklaring .tf--idag { background: #d6006e; }
 .lysaret-noscript { color: #9db8c7; }
+
+/* Kronologisk katalog over arkivmateriale (aktuelt/nrk-arkivet-om-rognsund) */
+.katalog { list-style: none; margin: 0 0 var(--rom-6); padding: 0; }
+.katalog li {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  gap: var(--rom-3);
+  padding: var(--rom-3) 0;
+  border-bottom: 1px solid var(--kant);
+  font-size: 0.97rem;
+}
+.katalog li:last-child { border-bottom: 0; }
+.kat-ar {
+  font-family: var(--skrift-data);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--tekst-dempet);
+  padding-top: 0.22rem;
+}
+.kat-tekst { min-width: 0; }
+.kat-tekst a { font-weight: 500; }
+@media (max-width: 30rem) {
+  .katalog li { grid-template-columns: 1fr; gap: 0.15rem; }
+}
