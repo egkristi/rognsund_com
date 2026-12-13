@@ -408,6 +408,8 @@ hr {
 
 .bolk-topp { max-width: var(--lesebredde); margin-bottom: var(--rom-6); }
 .bolk-topp p:last-child { margin-bottom: 0; }
+/* Sammendrag plassert etter sakslista i stedet for over */
+.bolk-topp--etter { margin: var(--rom-6) 0 0; }
 
 .rutenett {
   display: grid;
