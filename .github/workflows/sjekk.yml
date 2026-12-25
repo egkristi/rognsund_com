@@ -1,0 +1,44 @@
+name: Sjekk
+
+# Workers Builds publiserer main uten å spørre. Denne jobben er den eneste
+# anledningen til å oppdage feil før de står ute — den publiserer ingenting.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  sjekk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: JavaScript lar seg lese
+        run: node --check src/index.js && for f in public/assets/js/*.js; do node --check "$f" || exit 1; done
+
+      - name: JSON og XML lar seg lese
+        run: |
+          python3 -c "import json;json.load(open('public/data/arrangementer.json'))"
+          python3 -c "import json;json.load(open('public/data/stedsnavn.json'))"
+          python3 -c "import json;json.load(open('public/manifest.webmanifest'))"
+          python3 -c "import xml.dom.minidom as m;m.parse('public/sitemap.xml')"
+          python3 -c "import xml.dom.minidom as m;m.parse('public/aktuelt/rss.xml')"
+
+      - name: RSS-strømmen er i takt med sakslista
+        run: |
+          python3 scripts/lag-rss.py
+          git diff --exit-code --stat -- public/aktuelt/rss.xml \
+            || { echo "::error::Kjør scripts/lag-rss.py og sjekk inn public/aktuelt/rss.xml"; exit 1; }
+
+      - name: Topp og bunn er like i alle sidene
+        run: python3 scripts/sjekk-sider.py
+
+      - name: Tester
+        run: npm test

@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Datakildene er til nettsidene, ikke til indeksering. Svarene er ferskvare
+# og ville bare gitt søkemotorene utdatert JSON.
+Disallow: /api/
+
 Sitemap: https://rognsund.com/sitemap.xml

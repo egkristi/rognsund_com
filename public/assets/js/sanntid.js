@@ -98,6 +98,15 @@
     return n;
   }
 
+  /* Klokkeslett skrives som <time datetime="…"> med full ISO-verdi, slik at
+     skjermlesere og søkemotorer får tidspunktet maskinlesbart — den synlige
+     teksten er fortsatt forkortet («i dag 2. aug. 15:55»). */
+  function tidEl(iso, tekst, klasse) {
+    var t = el("time", klasse || "tid", tekst);
+    if (iso) t.setAttribute("datetime", iso);
+    return t;
+  }
+
   /* Eksterne lenker åpnes i ny fane, som ellers på nettstedet. */
   function eksternLenke(adresse, tekst) {
     var a = el("a", null, tekst);
@@ -114,9 +123,9 @@
     return ul;
   }
 
-  function rad(ul, tid, tekst, klasse) {
+  function rad(ul, tid, tekst, klasse, iso) {
     var li = el("li", klasse);
-    li.appendChild(el("span", "tid", tid));
+    li.appendChild(iso ? tidEl(iso, tid) : el("span", "tid", tid));
     li.appendChild(el("span", null, tekst));
     ul.appendChild(li);
     return li;
@@ -124,27 +133,49 @@
 
   /* --- Avganger ------------------------------------------------------------ */
 
+  /* Når Entur er nede, serverer workeren siste vellykkede svar med
+     `reserve: true`. Da sier vi fra hvor gammelt det er, og tar bort
+     avganger som alt har gått — gammel rutetabell er bedre enn ingen,
+     men den skal ikke påstå at en båt som er borte, snart går. */
+  function reserveMerknad(vert, data) {
+    if (!data.reserve) return false;
+    var p = el("p", "melding", null);
+    p.textContent = "Entur svarer ikke nå. Dette er sist hentede rutetabell" +
+      (data.hentet ? ", fra " + avgangstid(data.hentet) : "") + ".";
+    vert.appendChild(p);
+    return true;
+  }
+
   function visAvganger(vert, data) {
     vert.innerHTML = "";
+    var gammelt = reserveMerknad(vert, data);
     (data.avvik || []).forEach(function (tekst) {
       var avvik = el("p", "melding", null);
       avvik.textContent = "Avvik: " + tekst;
       vert.appendChild(avvik);
     });
     var noe = false;
+    var naa = Date.now();
     (data.kaier || []).forEach(function (kai) {
-      if (!kai.avganger.length) return;
+      var avganger = kai.avganger || [];
+      if (gammelt) {
+        avganger = avganger.filter(function (a) {
+          return new Date(a.ventet || a.planlagt).getTime() > naa;
+        });
+      }
+      if (!avganger.length) return;
       noe = true;
       vert.appendChild(el("h4", "sanntid-kai", kai.navn));
       var ul = el("ul", "sanntidsliste");
-      kai.avganger.slice(0, 3).forEach(function (a) {
+      avganger.slice(0, 3).forEach(function (a) {
         var hale = " mot " + a.mot;
         if (a.innstilt) hale += " — innstilt";
         else if (a.sanntid && a.ventet !== a.planlagt) {
           hale += " (rutetid " + klokke(a.planlagt) + ")";
         }
         var li = el("li", a.innstilt ? "innstilt" : null);
-        li.appendChild(el("span", "tid", avgangstid(a.ventet || a.planlagt)));
+        var naar = a.ventet || a.planlagt;
+        li.appendChild(tidEl(naar, avgangstid(naar)));
         var tekst = el("span");
         if (RUTELENKER[a.linje]) {
           var lenke = eksternLenke(RUTELENKER[a.linje], a.linje);
@@ -160,8 +191,9 @@
       vert.appendChild(ul);
     });
     if (!noe) {
-      vert.appendChild(el("p", "dempet",
-        "Ingen avganger er lagt inn hos Entur for den kommende uka."));
+      vert.appendChild(el("p", "dempet", gammelt
+        ? "Alle avgangene i den lagrede rutetabellen har gått. Sjekk Snelandia."
+        : "Ingen avganger er lagt inn hos Entur for den kommende uka."));
     }
   }
 
@@ -183,7 +215,7 @@
       if (!t) return;
       var tekst = Math.round(t.temperatur) + " °C · " + Math.round(t.vind) + " m/s";
       if (t.nedbør > 0) tekst += " · " + tall(t.nedbør) + " mm";
-      rad(ul, tidMedDag(t.tid), tekst);
+      rad(ul, tidMedDag(t.tid), tekst, null, t.tid);
     });
     vert.appendChild(ul);
   }
@@ -200,7 +232,8 @@
     var ul = el("ul", "sanntidsliste");
     kommende.slice(0, 4).forEach(function (v) {
       rad(ul, tidMedDag(v.tid),
-          (v.type === "flo" ? "Flo" : "Fjære") + " · " + v.cm + " cm");
+          (v.type === "flo" ? "Flo" : "Fjære") + " · " + v.cm + " cm",
+          null, v.tid);
     });
     vert.appendChild(ul);
     if (data.justering) vert.appendChild(el("p", "dempet", data.justering + "."));
@@ -264,9 +297,13 @@
       var li = el("li");
       li.appendChild(eksternLenke(sak.lenke, sak.tittel));
       var d = new Date(sak.dato);
-      li.appendChild(el("span", "tid", sak.kilde +
-        (isNaN(d) ? "" : " · " + d.toLocaleDateString("nb-NO",
-          { timeZone: SONE, day: "numeric", month: "short" }))));
+      var merke = el("span", "tid", sak.kilde);
+      if (!isNaN(d)) {
+        merke.appendChild(document.createTextNode(" · "));
+        merke.appendChild(tidEl(sak.dato, d.toLocaleDateString("nb-NO",
+          { timeZone: SONE, day: "numeric", month: "short" }), null));
+      }
+      li.appendChild(merke);
       ul.appendChild(li);
     });
     vert.appendChild(ul);
@@ -417,7 +454,7 @@
       lenke.title = "Fartøyoppslag på MMSI " + b.mmsi;
       navn.appendChild(lenke);
       li.appendChild(navn);
-      li.appendChild(el("span", "tid",
+      li.appendChild(tidEl(b.siste,
         "sist " + avgangstid(b.siste) + " · " + b.dagerSett +
         (b.dagerSett === 1 ? " dag" : " dager")));
       ul.appendChild(li);

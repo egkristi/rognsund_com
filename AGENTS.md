@@ -17,10 +17,15 @@ til `.no` — det er ikke en feil. Merk likevel at e-postadressa til nettstedet 
 ## Kommandoer
 
 ```bash
-npm install        # henter wrangler, ingenting annet
+npm install        # wrangler og testverktøyet
 npm run dev        # workerd lokalt på http://localhost:8787
+npm test           # testene, uten nett
+npm run test:live  # testene som går mot de ekte kildene (krever nett)
 npm run deploy     # manuell publisering til Cloudflare
 npm run tail       # logger fra produksjon
+
+python3 scripts/lag-rss.py      # bygger public/aktuelt/rss.xml av sakslista
+python3 scripts/sjekk-sider.py  # topp, bunn, tagger og interne lenker
 ```
 
 **Publisering skjer automatisk.** Cloudflare er koblet til Git-repoet og
@@ -28,9 +33,14 @@ autodeployer `main`-grenen. Så snart en endring er committet og pushet til
 `main`, bygger og publiserer Cloudflare den — ingen `npm run deploy` nødvendig.
 `npm run deploy` er bare en manuell nødutgang og skal normalt ikke brukes.
 
-Det finnes **ingen byggeprosess, ingen bundler og ingen tester**. Filene i
-`public/` serveres nøyaktig som de ligger. Ikke innfør et byggesteg uten at det
-er bedt om.
+Det finnes **ingen byggeprosess og ingen bundler**. Filene i `public/` serveres
+nøyaktig som de ligger, `public/aktuelt/rss.xml` inkludert — den lages av et
+skript og sjekkes inn, den bygges ikke ved publisering. Ikke innfør et byggesteg
+uten at det er bedt om.
+
+Det finnes **tester**, i `tests/`, og de kjører ikke ved publisering — de er til
+for deg før du pusher. Se [tests/LESMEG.md](tests/LESMEG.md) for hva de fanger
+og hva de ikke fanger.
 
 ## Struktur
 
@@ -46,6 +56,7 @@ public/                  serveres som det er
   kontakt.html           skjema og personvern
   404.html
   aktuelt/<slug>.html    én fil per sak. Ingen aktuelt.html — se nedenfor
+  aktuelt/rss.xml        strøm over sakene. Lages av scripts/lag-rss.py
   data/arrangementer.json    kalenderen
   data/stedsnavn.json        stedsnavn til kartet (Kartverket SSR, NLOD)
   assets/css/rognsund.css    ett stilark for hele nettstedet
@@ -56,6 +67,10 @@ public/                  serveres som det er
   assets/fonts/              selvhostet, med OFL-lisensene
   _headers, _redirects       sikkerhetshoder, bufring, gamle adresser
 src/index.js             worker: /api/kontakt, /api/helse, levende data, www→apex
+scripts/lag-rss.py       bygger aktuelt/rss.xml av sakslista på forsida
+scripts/sjekk-sider.py   topp, bunn, tagger og interne lenker i public/
+tests/                   kjører i workerd. Se tests/LESMEG.md
+.github/workflows/       sjekk ved PR og push. Publiserer ingenting
 wrangler.jsonc           Cloudflare-oppsett
 ```
 
@@ -83,8 +98,9 @@ ES5-stil (`var`, funksjonsuttrykk, ingen moduler) fordi de lastes direkte uten
 transpilering. Workeren i `src/index.js` bruker ES-moduler og moderne syntaks.
 Ikke bland de to stilene.
 
-**Ingen avhengigheter.** `wrangler` er den eneste pakken, og den er kun
-utviklingsverktøy. Ikke legg til npm-pakker i nettstedet.
+**Ingen avhengigheter i nettstedet.** `wrangler`, `vitest` og
+`@cloudflare/vitest-plugin` er alle `devDependencies` — ingenting av dem følger
+med til nettleseren eller workeren. Ikke legg til npm-pakker som gjør det.
 
 ## Absolutte krav
 
@@ -189,10 +205,13 @@ med alle sakene, nyeste øverst. Det finnes ingen `aktuelt.html` lenger —
    `og:`-feltene.
 2. Skriv innholdet som `<article class="bolk bolk--tett">` med
    `<div class="omslag sak">`. Klassene som finnes: `.sak-topp`, `.sak-ingress`,
-   `.sak-signatur`, `.faktaboks`, `.kilder`, `.melding`, `.tilbake`.
+   `.sak-signatur`, `.faktaboks`, `.kilder`, `.melding`,
+   `.melding--oppdatert`, `.katalog`, `.tilbake`.
 3. Avslutt med `<p class="tilbake"><a href="/">← Flere saker fra Rognsund</a></p>`.
 4. Legg saken **øverst** i `<ul class="saksliste">` i `index.html`.
 5. Legg URL-en i `public/sitemap.xml` med `<lastmod>`.
+6. Kjør `python3 scripts/lag-rss.py` og sjekk inn `public/aktuelt/rss.xml`.
+   Glemmer du det, sier CI fra — strømmen skal aldri være i utakt med lista.
 
 Rekkefølgen er manuell. Når lista passerer ti saker, skal arkivet i
 [ROADMAP.md](ROADMAP.md) settes opp — ikke la forsida vokse forbi det.
@@ -226,9 +245,25 @@ sitater fra aviser bak betalingsmur skal ikke gjengis.
 
 ### Når en sak blir utdatert
 
-Flere av sakene er ferskvare. Ved vesentlige endringer legges en
-oppdateringslinje øverst i saken framfor stilltiende omskriving, og
-faktafeil skal alltid merkes som rettet. Se ROADMAP.
+Flere av sakene er ferskvare. Ved vesentlige endringer legges en merknad
+øverst i saken framfor stilltiende omskriving. Det er to slag, og de skal
+ikke blandes:
+
+**Oppdatering** — saken var riktig, men noe har skjedd siden. Skriv en
+`<div class="melding melding--oppdatert">` rett etter `.sak-topp`, med
+`<strong>Oppdatert <time datetime="ÅÅÅÅ-MM-DD">12. januar 2027</time>:</strong>`
+først, så hva som er nytt og hva det betyr for resten av saken. Den gamle
+teksten blir stående. Er flere oppdateringer nødvendige, legges de i samme
+boks med nyeste først.
+
+**Rettelse** — saken var feil. Samme plassering, men `<div class="melding">`
+uten modifikator, slik at de to er til å skille fra hverandre i en rask
+skumming. Reglene for rettelser står under.
+
+Hvilken av de to det er, avgjøres av om den opprinnelige teksten var
+korrekt da den ble skrevet. Var den det, er det en oppdatering. Var den
+ikke det, er det en rettelse — også når feilen kom av at kilden var
+mangelfull.
 
 Rettelser skrives som en `<div class="melding">` rett etter
 `.sak-topp`, med `<strong>Rettet &lt;dato&gt;:</strong>` først. Den skal si
@@ -252,11 +287,16 @@ node --check public/assets/js/sanntid.js
 node --check src/index.js
 python3 -c "import json;json.load(open('public/data/arrangementer.json'))"
 python3 -c "import json;json.load(open('public/manifest.webmanifest'))"
+python3 scripts/sjekk-sider.py
+npm test
 npm run dev
 ```
 
-Har du rørt HTML, sjekk også at interne lenker peker på filer som finnes, og at
-taggene er balansert. Har du rørt workeren, test endepunktene:
+`scripts/sjekk-sider.py` tar seg av at taggene er balansert, at interne lenker
+peker på filer som finnes, og at topp og bunn er like i alle sidene. Har du rørt
+en sak, kjør `python3 scripts/lag-rss.py` også.
+
+Har du rørt workeren, test endepunktene:
 
 ```bash
 curl -s localhost:8787/api/helse
@@ -290,8 +330,8 @@ riktig oppførsel, ikke en feil.
 - Ikke legg til analyse eller informasjonskapsler
 - Ikke fjern eller løsne på CSP-en i `public/_headers`
 - Ikke sjekk inn `.dev.vars`, API-nøkler eller kontonumre
-- Ikke skru på `routes` i `wrangler.jsonc` før sonen finnes i Cloudflare —
-  publiseringen feiler
+- Ikke ta bort `routes` i `wrangler.jsonc` — sonen `rognsund.com` finnes i
+  Cloudflare, og uten rutene havner nettstedet på `workers.dev`-adressa igjen
 - Ikke skriv om tekst til markedsføringsspråk. Tonen er nøktern og konkret:
   aktive verb, vanlige ord, ingen superlativer
 
@@ -314,4 +354,5 @@ Kvalfjord, Storekorsnes.
 - [INNHOLD.md](INNHOLD.md) — redigeringsveiledning for folk i bygda
 - [docs/KART.md](docs/KART.md) — kartløsning, fliser og lag
 - [docs/BARENTSWATCH.md](docs/BARENTSWATCH.md) — BarentsWatch-API, klienttyper, lisens
+- [tests/LESMEG.md](tests/LESMEG.md) — hva testene fanger, og hva de ikke fanger
 - [ROADMAP.md](ROADMAP.md) — planlagte endringer og prioriteringer

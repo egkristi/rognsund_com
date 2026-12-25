@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<tide>
+  <locationdata>
+    <location name="Rognsund" code="RGN" latitude="70.39" longitude="23.07" delay="0" factor="1.00" obsname="Hammerfest" descr="Beregnet for Rognsundet med utgangspunkt i Hammerfest" />
+    <reflevelcode>CD</reflevelcode>
+    <data type="prediction" unit="cm">
+      <waterlevel value="212.4" time="2026-12-25T19:14:00+00:00" flag="high" />
+      <waterlevel value="38.1" time="2026-12-26T01:32:00+00:00" flag="low" />
+      <waterlevel value="226.0" time="2026-12-26T07:51:00+00:00" flag="high" />
+      <waterlevel value="29.7" time="2026-12-26T14:05:00+00:00" flag="low" />
+    </data>
+  </locationdata>
+</tide>

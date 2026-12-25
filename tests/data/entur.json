@@ -1,0 +1,36 @@
+{
+  "data": {
+    "k0": {
+      "estimatedCalls": [
+        {
+          "aimedDepartureTime": "2026-12-26T07:40:00+0100",
+          "expectedDepartureTime": "2026-12-26T07:46:00+0100",
+          "realtime": true,
+          "cancellation": false,
+          "destinationDisplay": { "frontText": "Alta" },
+          "serviceJourney": { "line": { "publicCode": "B310" } },
+          "situations": []
+        },
+        {
+          "aimedDepartureTime": "2026-12-26T15:55:00+0100",
+          "expectedDepartureTime": "2026-12-26T15:55:00+0100",
+          "realtime": false,
+          "cancellation": true,
+          "destinationDisplay": { "frontText": "Kvalfjord" },
+          "serviceJourney": { "line": { "publicCode": "B340" } },
+          "situations": [
+            { "summary": [
+              { "value": "Cancelled due to weather", "language": "en" },
+              { "value": "Innstilt på grunn av været", "language": "no" }
+            ] }
+          ]
+        }
+      ],
+      "situations": []
+    },
+    "k1": { "estimatedCalls": [], "situations": [] },
+    "k2": { "estimatedCalls": [], "situations": [] },
+    "k3": { "estimatedCalls": [], "situations": [] },
+    "k4": { "estimatedCalls": [], "situations": [] }
+  }
+}

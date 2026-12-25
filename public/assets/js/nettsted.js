@@ -24,8 +24,9 @@
     var li = document.createElement("li");
     li.className = "hendelse" + (erForbi ? " hendelse--forbi" : "");
 
-    var dato = document.createElement("div");
+    var dato = document.createElement("time");
     dato.className = "hendelse-dato";
+    if (!isNaN(d)) dato.setAttribute("datetime", h.tid ? h.dato + "T" + h.tid : h.dato);
     var tall = document.createElement("b");
     tall.textContent = isNaN(d) ? "" : d.getDate();
     dato.appendChild(tall);

@@ -17,8 +17,8 @@
     "enabled": true
   },
 
-  // Slå på når rognsund.com er lagt inn som sone i Cloudflare-kontoen.
-  // Fram til da publiseres nettstedet på <navn>.<konto>.workers.dev.
+  // Sonen rognsund.com ligger i Cloudflare-kontoen, og nettstedet serveres
+  // på begge navnene under. www sendes videre til apex av workeren selv.
   "routes": [
     { "pattern": "rognsund.com", "custom_domain": true },
     { "pattern": "www.rognsund.com", "custom_domain": true }
@@ -36,6 +36,29 @@
   // som egen oppføring). Uten den svarer /api/baatlogg at loggen ikke er
   // i gang, og cron-jobben gjør ingenting.
   // { "binding": "BAATLOGG", "id": "sett-inn-id-her" }
+
+  // Reserven for båtavgangene: siste vellykkede svar fra Entur, servert med
+  // «sist hentet»-merknad når kilden er nede. Gammel rutetabell slår ingen.
+  //   npx wrangler kv namespace create RESERVE
+  // Lim inn id-en under og fjern kommentartegnene. Uten navnerommet svarer
+  // /api/avganger som før: feilmelding når Entur ikke svarer.
+  // "kv_namespaces": [
+  //   { "binding": "RESERVE", "id": "sett-inn-id-her" }
+  // ],
+
+  // Ratebegrensning på kontaktskjemaet: fem innsendinger per minutt per
+  // avsender-IP. namespace_id er en lokal teller og kan velges fritt, men
+  // skal ikke endres etterpå — da nullstilles tellingen.
+  "unsafe": {
+    "bindings": [
+      {
+        "name": "KONTAKT_RATE",
+        "type": "ratelimit",
+        "namespace_id": "1001",
+        "simple": { "limit": 5, "period": 60 }
+      }
+    ]
+  },
 
   // Hvert tiende minutt: logg hvilke fartøy som er i sundet (AIS).
   // Ufarlig selv uten oppsett — jobben avslutter stille uten KV/nøkler.

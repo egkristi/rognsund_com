@@ -9,6 +9,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/ikon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Saker fra Rognsund" href="/aktuelt/rss.xml">
 <meta name="theme-color" content="#0b1d2a">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="nb_NO">
@@ -67,7 +68,11 @@
         </p>
       </div>
 
-      <div data-hendelser data-vis-forbi>
+      <!-- FYLL INN: kommende arrangementer mangler. Lista i
+           public/data/arrangementer.json inneholder bare hendelser som
+           har vært. Legg inn nye først når noen som vet, har bekreftet
+           dato og sted — ikke gjett, og ikke dikt opp. -->
+      <div data-hendelser data-vis-forbi aria-live="polite">
         <p class="dempet">Henter arrangementer …</p>
       </div>
       <noscript>
@@ -216,7 +221,7 @@
           Saker fra NRK og Altaposten som nevner Rognsund, grendene eller øyene.
           Lista sjekkes automatisk og er tom når ingen skriver om oss.
         </p>
-        <div data-nytt>
+        <div data-nytt aria-live="polite">
           <p class="dempet">Ser etter saker …</p>
           <noscript>
             <p>Sakene vises med JavaScript. Se
@@ -279,6 +284,7 @@
     <div class="bunn-fin">
       <span>© <span data-aar>2026</span> Rognsund</span>
       <span>rognsund.com</span>
+      <span><a href="/aktuelt/rss.xml">Saker som RSS</a></span>
       <span><a href="https://github.com/egkristi/rognsund_com" target="_blank" rel="noopener">Kildekoden på GitHub</a></span>
     </div>
   </div>

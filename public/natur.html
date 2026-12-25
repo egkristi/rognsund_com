@@ -9,6 +9,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/ikon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Saker fra Rognsund" href="/aktuelt/rss.xml">
 <meta name="theme-color" content="#0b1d2a">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="nb_NO">
@@ -179,7 +180,7 @@ en severdighet.
         </p>
 
         <h3>Nordlys i natt?</h3>
-        <div data-nordlys>
+        <div data-nordlys aria-live="polite">
           <p class="dempet">Henter nordlysvarsel …</p>
           <noscript>
             <p>Varselet vises med JavaScript. Kp-indeksen finner du hos
@@ -189,7 +190,7 @@ en severdighet.
         <p class="kilde">Kilde: <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Space Weather Prediction Center</a></p>
 
         <h3>Månen</h3>
-        <p data-maane>
+        <p data-maane aria-live="polite">
           <noscript>Månefasen regnes ut med JavaScript.</noscript>
         </p>
 
@@ -254,6 +255,7 @@ en severdighet.
     <div class="bunn-fin">
       <span>© <span data-aar>2026</span> Rognsund</span>
       <span>rognsund.com</span>
+      <span><a href="/aktuelt/rss.xml">Saker som RSS</a></span>
       <span><a href="https://github.com/egkristi/rognsund_com" target="_blank" rel="noopener">Kildekoden på GitHub</a></span>
     </div>
   </div>

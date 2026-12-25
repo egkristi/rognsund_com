@@ -9,6 +9,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/ikon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Saker fra Rognsund" href="/aktuelt/rss.xml">
 <meta name="theme-color" content="#0b1d2a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nb_NO">
@@ -22,6 +23,25 @@
 <link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/rognsund.css">
 <script src="/assets/js/nettsted.js" defer></script>
+<!-- Strukturerte data: forteller søkemotorene at dette er et sted, ikke bare
+     en tekstside. Koordinatene er de samme som lysåret og værvarselet regnes
+     for. Dette er en datablokk, ikke et skript — CSP-en rører den ikke. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Place",
+  "name": "Rognsund",
+  "alternateName": "Rognsundet",
+  "description": "Sundet mellom Seiland og Stjernøya i Alta kommune, Finnmark, med grendene Pollen, Altneset, Hakkstabben, Kvalfjord og Storekorsnes.",
+  "url": "https://rognsund.com/",
+  "geo": { "@type": "GeoCoordinates", "latitude": 70.39, "longitude": 23.07 },
+  "containedInPlace": {
+    "@type": "AdministrativeArea",
+    "name": "Alta kommune",
+    "address": { "@type": "PostalAddress", "addressRegion": "Finnmark", "addressCountry": "NO" }
+  }
+}
+</script>
 </head>
 <body>
 <a class="hopp-til-innhold" href="#innhold">Hopp til innholdet</a>
@@ -278,6 +298,7 @@
     <div class="bunn-fin">
       <span>© <span data-aar>2026</span> Rognsund</span>
       <span>rognsund.com</span>
+      <span><a href="/aktuelt/rss.xml">Saker som RSS</a></span>
       <span><a href="https://github.com/egkristi/rognsund_com" target="_blank" rel="noopener">Kildekoden på GitHub</a></span>
     </div>
   </div>

@@ -540,6 +540,7 @@ hr {
 }
 .hendelser .hendelse:last-child { border-bottom: 1px solid var(--kant); }
 .hendelse-dato {
+  display: block; /* <time> er inline i utgangspunktet */
   font-family: var(--skrift-data);
   font-size: 0.78rem;
   line-height: 1.5;
@@ -621,6 +622,9 @@ hr {
 }
 .melding p:last-child { margin-bottom: 0; }
 .melding--ok { border-left-color: var(--nordlys); }
+/* Oppdatering av en sak: ny utvikling, ikke en rettelse. Rettelser beholder
+   den magenta kanten, så de to ikke kan forveksles i en rask skumming. */
+.melding--oppdatert { border-left-color: var(--sol); }
 
 /* --- Skjema ------------------------------------------------------------- */
 .skjema { max-width: 32rem; }
